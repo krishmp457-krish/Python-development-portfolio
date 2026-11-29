@@ -38,16 +38,31 @@ class RoutingTable:
         self.buckets = [KBucket(k) for _ in range(160)]
 
     @staticmethod
+    @staticmethod
     def _to_int(peer_id):
 
         if isinstance(peer_id, str):
             peer_id = peer_id.replace("-", "")
-            value = int(peer_id, 16)
+
+            if len(peer_id) != 40:
+                raise ValueError(
+                    "Node ID must contain 40 hexadecimal characters"
+                )
+
+            try:
+                value = int(peer_id, 16)
+            except ValueError:
+                raise ValueError(
+                    "Node ID must contain valid hexadecimal characters"
+                )
+
         else:
             value = peer_id
 
-        if not isinstance(value, int) or not 0 <= value < 2**160:
-            raise ValueError("Node ID must be a valid 160-bit hexadecimal ID")
+        if not isinstance(value, int) or not 0 <= value < 2 ** 160:
+            raise ValueError(
+                "Node ID must be a valid 160-bit hexadecimal ID"
+            )
 
         return value
 

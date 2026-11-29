@@ -9,26 +9,41 @@ print("\n========== ROUTING TABLE TEST ==========")
 my_node_id = "0000000000000000000000000000000000000001"
 
 routing = RoutingTable(my_node_id)
+print("My Node ID:", routing.node_id)
+
+print("Peer 2 ID:", routing._to_int(
+    "0000000000000000000000000000000000000002"
+))
+
+print("Peer 3 ID:", routing._to_int(
+    "0000000000000000000000000000000000000003"
+))
+
+print("Peer 5 ID:", routing._to_int(
+    "0000000000000000000000000000000000000005"
+))
 
 print("\nTEST 1: Routing Table Initialized")
 print("PASS")
 
 
 # TEST 2: Add Peers
-routing.add_peer(
+print("Peer 2:", routing.add_peer(
     "0000000000000000000000000000000000000002",
     "192.168.1.2:5000"
-)
+))
 
-routing.add_peer(
+print("Peer 3:", routing.add_peer(
     "0000000000000000000000000000000000000003",
     "192.168.1.3:5000"
-)
+))
 
-routing.add_peer(
+print("Peer 5:", routing.add_peer(
     "0000000000000000000000000000000000000005",
     "192.168.1.5:5000"
-)
+))
+
+print("Total peers:", len(routing.get_all_peers()))
 
 assert len(routing.get_all_peers()) == 3
 

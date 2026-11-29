@@ -25,8 +25,8 @@ def convert_node_id(node_id):
 # Calculate XOR distance
 def xor_distance(node_id1, node_id2):
 
-    id1 = convert_node_id(node_id1)
-    id2 = convert_node_id(node_id2)
+    id1 = convert_node_id(node_id1,16)
+    id2 = convert_node_id(node_id2,16)
 
     return id1 ^ id2
 
