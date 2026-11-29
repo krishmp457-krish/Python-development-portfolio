@@ -245,3 +245,35 @@ Integrate networking, peer discovery, Kademlia routing, resource monitoring, and
 - Test Kademlia routing with multiple peers.
 
 **Status:** Node integration and basic TCP communication successful.
+
+## Day 12 – Kademlia Routing Table Testing
+
+### Work Completed
+- Fixed the Node ID conversion issue in `routing_table.py`.
+- Implemented 160-bit hexadecimal Node ID conversion.
+- Successfully added multiple peers to the routing table.
+- Tested peer removal functionality.
+- Implemented XOR-based closest-peer selection.
+- Integrated Peer Discovery with the Kademlia Routing Table.
+- Executed routing table test cases successfully.
+
+### Files Updated
+- `discovery/routing_table.py`
+- `discovery/test_routing.py`
+- `discovery/peer_discovery.py`
+
+### Testing Results
+- Routing Table Initialization – PASS
+- Peer Addition – PASS
+- Peer Listing – PASS
+- Closest Peer Selection – PASS
+- Peer Removal – PASS
+- Peer Discovery Integration – PASS
+
+**Overall Result:** 6/6 tests passed successfully.
+
+### Outcome
+Successfully implemented and tested Kademlia routing table functionality and peer discovery integration in MeshWeaver.
+
+### Next Step
+Test complete project integration and implement CPU and RAM resource monitoring.
