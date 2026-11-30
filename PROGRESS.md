@@ -277,3 +277,31 @@ Successfully implemented and tested Kademlia routing table functionality and pee
 
 ### Next Step
 Test complete project integration and implement CPU and RAM resource monitoring.
+
+## Day 13 – Resource Monitoring Integration
+
+### Work Completed
+- Reviewed the existing CPU and RAM monitoring module.
+- Integrated resource monitoring with the MeshWeaver Node.
+- Connected system resource information to node initialization.
+- Implemented CPU usage reporting.
+- Implemented RAM usage reporting.
+- Displayed total and available memory information.
+- Tested resource monitoring through the main application.
+
+### Files Modified
+- `monitoring/resource_monitor.py` (existing module)
+- `node.py`
+- `requirements.txt`
+
+### Testing
+- CPU usage monitoring – Tested
+- RAM usage monitoring – Tested
+- Resource monitoring integration – Tested
+- Main application startup – Tested
+
+### Outcome
+Integrated system resource monitoring into the MeshWeaver Node, enabling nodes to collect and display their CPU and RAM usage.
+
+### Next Step
+Implement task submission and task management for distributed execution.
