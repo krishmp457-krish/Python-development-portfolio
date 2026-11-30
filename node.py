@@ -7,6 +7,7 @@ from networking import client
 
 # Peer Discovery
 from discovery.peer_discovery import PeerDiscovery
+from monitoring.resource_monitoring import get_system_resources
 
 # Kademlia Utilities
 from discovery.kademlia_utils import (
@@ -35,6 +36,24 @@ class Node:
 
         print("Peer Discovery Initialized")
         print("Routing Table Initialized")
+
+    def display_resources(self):
+
+        resources = get_system_resources()
+
+        print("\n========== NODE RESOURCE STATUS ==========")
+
+        print(f"Node ID: {self.node_id}")
+
+        print(f"CPU Usage: {resources['cpu_usage']}%")
+
+        print(f"RAM Usage: {resources['memory']['percentage']}%")
+
+        print(f"Total RAM: {resources['memory']['total']} GB")
+
+        print(f"Available RAM: {resources['memory']['available']} GB")
+
+        print("==========================================")
 
     # Display all components
     def display_components(self):
@@ -77,6 +96,7 @@ class Node:
 
         # 3. Initialize and display components
         self.display_components()
+        self.display_resources()
 
         # 4. Start Networking Server
         print("\nStarting Networking Server...")
