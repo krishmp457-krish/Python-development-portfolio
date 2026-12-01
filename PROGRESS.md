@@ -305,3 +305,22 @@ Integrated system resource monitoring into the MeshWeaver Node, enabling nodes t
 
 ### Next Step
 Implement task submission and task management for distributed execution.
+
+## Day 14 – Task Submission and Management
+
+### Work Completed
+- Implemented unique task ID generation.
+- Added task creation timestamps.
+- Implemented task status tracking.
+- Added task-to-node assignment.
+- Implemented task result storage.
+- Tested task creation and management successfully.
+
+### File Updated
+- `tasks/task_manager.py`
+
+### Outcome
+Successfully implemented and tested the Task Manager module.
+
+### Next Step
+Implement CPU-based intelligent task scheduling.
