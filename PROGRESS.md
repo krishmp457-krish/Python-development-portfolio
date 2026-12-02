@@ -324,3 +324,24 @@ Successfully implemented and tested the Task Manager module.
 
 ### Next Step
 Implement CPU-based intelligent task scheduling.
+
+## Day 15 – Intelligent Task Routing
+
+### Work Completed
+- Created the Task Scheduler module.
+- Implemented CPU-based node selection.
+- Compared CPU usage of available nodes.
+- Added online node filtering.
+- Tested selection of the node with the lowest CPU usage.
+
+### Files Created
+- `tasks/task_scheduler.py`
+- `tasks/test_scheduler.py`
+
+### Outcome
+Implemented and tested the basic CPU-based task scheduling logic.
+
+### Next Step
+Integrate the scheduler with resource monitoring, Gossip and task management for distributed task assignment.
+
+**Status:** Basic scheduling logic tested.
