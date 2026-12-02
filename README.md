@@ -46,7 +46,7 @@ The project is planned to be developed over a 10-day sprint, covering the origin
 
 ## Week 1 (Day 1–6)
 - Studied distributed computing and P2P architecture.
-- Designed the project architecture and setup.
+- learned the project architecture and setup.
 - Implemented TCP client-server communication.
 - Developed asynchronous networking using asyncio.
 - Implemented remote Python function execution using cloudpickle.
