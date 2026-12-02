@@ -60,7 +60,7 @@ The project is planned to be developed over a 10-day sprint, covering the origin
 - Developed CPU and RAM monitoring using psutil.
 - Implemented Gossip protocol for resource sharing.
 - Integrated networking, peer discovery, and routing modules.
-- Tested node initialization and routing table operations (6/6 tests passed).
+- Tested node initialization and routing table operations.
 
 ## Next Steps
 - Complete multi-node integration.
