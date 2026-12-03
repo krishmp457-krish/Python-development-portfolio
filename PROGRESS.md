@@ -345,3 +345,26 @@ Implemented and tested the basic CPU-based task scheduling logic.
 Integrate the scheduler with resource monitoring, Gossip and task management for distributed task assignment.
 
 **Status:** Basic scheduling logic tested.
+
+## Day 16 – Task Execution and Networking Integration
+
+### Work Completed
+- Integrated Task Scheduler with Task Manager.
+- Created a Task Dispatcher module.
+- Connected task assignment with the networking client.
+- Sent tasks to the selected remote node.
+- Received remote execution results.
+- Updated task status and stored results.
+
+### Files Created / Updated
+- `tasks/task_dispatcher.py`
+- `tasks/test_dispatcher.py`
+- `networking/task_client.py`
+
+### Outcome
+Successfully integrated CPU-based task scheduling with remote task execution and result handling.
+
+### Next Step
+Implement heartbeat monitoring to detect offline nodes.
+
+**Status:** Scheduler and remote task execution integration tested.
