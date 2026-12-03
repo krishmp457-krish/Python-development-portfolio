@@ -1,4 +1,3 @@
-
 import asyncio
 import json
 import base64
@@ -17,50 +16,59 @@ def multiply(a, b):
     return a * b
 
 
-async def send_task(func, *args, **kwargs):
+
+async def send_task(func, *args, host=HOST, port=PORT, **kwargs):
 
     reader, writer = await asyncio.open_connection(
-        HOST, PORT
+        host, port
     )
 
-    print("Connected to MeshWeaver Node")
+    try:
+        print("Connected to MeshWeaver Node")
 
-    task_bytes = serialize_task(func, args, kwargs)
+        task_bytes = serialize_task(func, args, kwargs)
 
-    request = {
-        "task": base64.b64encode(
-            task_bytes
-        ).decode()
-    }
+        request = {
+            "task": base64.b64encode(
+                task_bytes
+            ).decode()
+        }
 
-    writer.write(
-        (json.dumps(request) + "\n").encode()
-    )
-
-    await writer.drain()
-
-    print("Task sent successfully!")
-
-    response_data = await reader.readline()
-
-    response = json.loads(response_data.decode())
-
-    if response["status"] == "success":
-
-        result_bytes = base64.b64decode(
-            response["result"]
+        writer.write(
+            (json.dumps(request) + "\n").encode()
         )
 
-        result = deserialize_result(result_bytes)
+        await writer.drain()
 
-        print("Remote execution successful!")
-        print("Result received from Node B:", result)
+        print("Task sent successfully!")
 
-    else:
-        print("Remote execution failed:", response["message"])
+        response_data = await reader.readline()
 
-    writer.close()
-    await writer.wait_closed()
+        response = json.loads(response_data.decode())
+
+        if response["status"] == "success":
+
+            result_bytes = base64.b64decode(
+                response["result"]
+            )
+
+            result = deserialize_result(result_bytes)
+
+            print("Remote execution successful!")
+            print("Result received:", result)
+
+            # Return result to Task Dispatcher
+            return result
+
+        else:
+            raise RuntimeError(
+                response.get("message", "Remote execution failed")
+            )
+
+    finally:
+        writer.close()
+        await writer.wait_closed()
+
 
 
 async def main():
