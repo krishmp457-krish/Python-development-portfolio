@@ -368,3 +368,21 @@ Successfully integrated CPU-based task scheduling with remote task execution and
 Implement heartbeat monitoring to detect offline nodes.
 
 **Status:** Scheduler and remote task execution integration tested.
+
+### Day 17 – Heartbeat Monitoring
+
+**Tasks Completed**
+- Implemented periodic heartbeat communication.
+- Integrated heartbeat monitoring with `node.py`.
+- Added peer health and status tracking.
+- Implemented automatic offline node detection.
+- Tested communication between two nodes.
+
+**Files Updated**
+- `monitoring/heartbeat.py`
+- `monitoring/test_heartbeat.py`
+- `node.py`
+
+**Outcome:** Successfully tested heartbeat communication and verified automatic detection of offline nodes.
+
+**Next Step:** Implement fault tolerance and automatic task rerouting.
