@@ -386,3 +386,18 @@ Implement heartbeat monitoring to detect offline nodes.
 **Outcome:** Successfully tested heartbeat communication and verified automatic detection of offline nodes.
 
 **Next Step:** Implement fault tolerance and automatic task rerouting.
+
+### Day 18 – Fault Tolerance and Task Recovery
+
+**Tasks Completed**
+- Implemented task recovery when a node goes offline.
+- Updated node status to OFFLINE.
+- Selected an available node using the task scheduler.
+- Re-routed the task to NODE_A.
+- Verified successful remote execution and result recovery.
+
+**Outcome**
+Successfully tested fault-tolerant task recovery in MeshWeaver.
+
+**Next Step**
+Implement secure communication using TLS/SSL.
