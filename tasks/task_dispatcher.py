@@ -14,13 +14,18 @@ class TaskDispatcher:
         self.scheduler = TaskScheduler()
 
         # Node ID -> network address
+
         self.node_addresses = {
-            "NODE_B": {
+            "NODE_A": {
                 "host": "127.0.0.1",
                 "port": 5002
+            },
+
+            "NODE_B": {
+                "host": "127.0.0.1",
+                "port": 5003
             }
         }
-
     def dispatch_task(self, func, args, node_resources):
 
         # 1. Create task
