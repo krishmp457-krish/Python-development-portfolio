@@ -8,6 +8,9 @@ from tasks.serializer import (
     serialize_result
 )
 
+from security.ssl_config import create_server_context
+
+
 HOST = "127.0.0.1"
 PORT = 5002
 
@@ -15,6 +18,8 @@ PORT = 5002
 async def handle_client(reader, writer):
     address = writer.get_extra_info("peername")
     print(f"Connected to Node: {address}")
+
+    response = {}
 
     try:
         data = await reader.readline()
@@ -64,12 +69,20 @@ async def handle_client(reader, writer):
 
 
 async def start_server():
+    # Create TLS server context
+    ssl_context = create_server_context()
+
+    # Start server with TLS encryption
     server = await asyncio.start_server(
-        handle_client, HOST, PORT
+        handle_client,
+        HOST,
+        PORT,
+        ssl=ssl_context
     )
 
     print(
-        f"MeshWeaver Task Server running on {HOST}:{PORT}"
+        f"MeshWeaver Secure Task Server running "
+        f"on {HOST}:{PORT}"
     )
 
     async with server:
