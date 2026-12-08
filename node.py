@@ -20,6 +20,10 @@ from discovery.kademlia_utils import (
     find_closest_peers
 )
 
+from tasks.task_dispatcher import TaskDispatcher
+
+from dashboard.cli_dashboard import run_live_dashboard
+
 
 class Node:
 
@@ -53,6 +57,16 @@ class Node:
         print("Peer Discovery Initialized")
         print("Routing Table Initialized")
         print("Heartbeat Initialized")
+
+
+        # Initialize Task Dispatcher
+        self.task_dispatcher = TaskDispatcher()
+
+        # Share the dispatcher's TaskManager
+        self.task_manager = self.task_dispatcher.manager
+
+        print("Task Dispatcher Initialized")
+        print("Task Manager Connected")
 
     # Run heartbeat service
     def run_heartbeat(self):
@@ -158,12 +172,10 @@ class Node:
         print("\nMeshWeaver Node execution completed!")
 
         # Keep node alive for heartbeat monitoring
-        try:
-            while self.running:
-                time.sleep(1)
+        # Start live CLI dashboard
+        print("\nLaunching MeshWeaver Dashboard...")
 
-        except KeyboardInterrupt:
-            self.stop()
+        run_live_dashboard(self)
 
     # Stop Node
     def stop(self):
