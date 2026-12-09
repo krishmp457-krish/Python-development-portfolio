@@ -2,6 +2,7 @@
 import asyncio
 import json
 import time
+import threading
 
 
 class HeartbeatProtocol(asyncio.DatagramProtocol):
@@ -50,6 +51,7 @@ class HeartbeatMonitor:
 
         self.transport = None
         self.running = False
+        self.on_peer_offline = None
 
     # Register a peer
     def add_peer(self, peer_id, host, port):
@@ -122,6 +124,8 @@ class HeartbeatMonitor:
             await asyncio.sleep(self.interval)
 
     # Detect offline nodes
+
+    # Detect offline nodes and notify recovery
     def check_nodes(self):
 
         current_time = time.time()
@@ -142,6 +146,16 @@ class HeartbeatMonitor:
                 print(f"{peer_id} - {status}")
 
                 self.peers_status[peer_id] = status
+
+                # Trigger recovery when a peer goes offline
+                if status == "OFFLINE" and self.on_peer_offline:
+
+                    threading.Thread(
+                        target=self.on_peer_offline,
+                        args=(peer_id,),
+                        daemon=True
+                    ).start()
+
 
     # Stop heartbeat service
     def stop(self):

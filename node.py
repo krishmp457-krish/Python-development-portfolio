@@ -21,6 +21,7 @@ from discovery.kademlia_utils import (
 )
 
 from tasks.task_dispatcher import TaskDispatcher
+from tasks.task_recovery import TaskRecovery
 
 from dashboard.cli_dashboard import run_live_dashboard
 
@@ -51,6 +52,18 @@ class Node:
         )
 
         self.heartbeat_thread = None
+        # Register known heartbeat peers
+        self.heartbeat_monitor.add_peer(
+            "NODE_A",
+            "127.0.0.1",
+            6001
+        )
+
+        self.heartbeat_monitor.add_peer(
+            "NODE_B",
+            "127.0.0.1",
+            6002
+        )
 
         print("Node ID:", self.node_id)
 
@@ -64,6 +77,15 @@ class Node:
 
         # Share the dispatcher's TaskManager
         self.task_manager = self.task_dispatcher.manager
+        # Initialize automatic task recovery
+        self.task_recovery = TaskRecovery(
+            self.task_dispatcher
+        )
+
+        # Connect heartbeat failure detection to task recovery
+        self.heartbeat_monitor.on_peer_offline = (
+            self.handle_peer_failure
+        )
 
         print("Task Dispatcher Initialized")
         print("Task Manager Connected")
@@ -121,6 +143,36 @@ class Node:
             print(peer)
 
         return closest
+
+
+    # Handle automatic peer failure
+
+    def handle_peer_failure(self, failed_node_id):
+
+        print(
+            f"\nAutomatic recovery triggered for "
+            f"{failed_node_id}"
+        )
+
+        resources = get_system_resources()
+
+        node_resources = {}
+
+        for peer_id, status in self.heartbeat_monitor.peers_status.items():
+
+            if status == "ONLINE":
+
+                node_resources[peer_id] = {
+                    "cpu_usage": resources["cpu_usage"],
+                    "status": "ONLINE"
+                }
+
+        self.task_recovery.handle_node_failure(
+            failed_node_id=failed_node_id,
+            node_resources=node_resources
+        )
+
+
 
     # Start MeshWeaver
     def start(self):

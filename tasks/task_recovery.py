@@ -2,6 +2,7 @@
 from tasks.task_dispatcher import TaskDispatcher
 
 
+
 class TaskRecovery:
 
     def __init__(self, dispatcher):
@@ -10,22 +11,38 @@ class TaskRecovery:
         self.manager = dispatcher.manager
         self.scheduler = dispatcher.scheduler
 
+    def get_failed_node_tasks(self, failed_node_id):
+
+        tasks = self.manager.get_incomplete_tasks_for_node(
+            failed_node_id
+        )
+
+        print(
+            f"\nFound {len(tasks)} incomplete task(s) "
+            f"on {failed_node_id}"
+        )
+
+        return tasks
+
     def handle_node_failure(
         self,
         failed_node_id,
-        func,
-        args,
         node_resources
     ):
 
         print(f"\n{failed_node_id} went OFFLINE!")
         print("Starting task recovery...")
 
-        # Mark the failed node as offline
-        if failed_node_id in node_resources:
-            node_resources[failed_node_id]["status"] = "OFFLINE"
+        # Find unfinished tasks on the failed node
+        failed_tasks = self.get_failed_node_tasks(
+            failed_node_id
+        )
 
-        # Remove the failed node from available resources
+        if not failed_tasks:
+            print("No tasks require recovery.")
+            return []
+
+        # Exclude failed node and offline peers
         available_resources = {
             node_id: resources
             for node_id, resources in node_resources.items()
@@ -33,39 +50,37 @@ class TaskRecovery:
             and resources.get("status") == "ONLINE"
         }
 
-        # Check whether another node is available
         if not available_resources:
-
             print("No online nodes available!")
             return None
 
-        # Select another node
+        # Select replacement node
         new_node = self.scheduler.select_node(
             available_resources
         )
 
         if new_node is None:
-
             print("No node available for rerouting!")
             return None
 
-        print(f"Re-routing task to {new_node}...")
+        print(f"Re-routing tasks to {new_node}...")
 
-        # Dispatch the task using your existing dispatcher
-        result = self.dispatcher.dispatch_task(
-            func,
-            args,
-            available_resources
-        )
+        # Retry original tasks
+        results = []
 
-        if result is not None:
+        for task in failed_tasks:
 
-            print("\nTask recovery successful!")
-            print(f"Executed on: {new_node}")
-            print(f"Result: {result}")
+            result = self.dispatcher.retry_task(
+                task,
+                new_node
+            )
 
+            results.append(result)
+
+        if all(result is not None for result in results):
+            print("\nAll tasks recovered successfully!")
         else:
+            print("\nSome tasks could not be recovered!")
 
-            print("\nTask recovery failed!")
+        return results
 
-        return result

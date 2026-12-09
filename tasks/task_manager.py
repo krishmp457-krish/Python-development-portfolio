@@ -53,10 +53,36 @@ class TaskManager:
         if task_id in self.tasks:
             self.tasks[task_id]["result"] = result
 
+
+    # Store original function and arguments for recovery
+    def set_execution_details(self, task_id, func, args):
+
+        if task_id in self.tasks:
+            self.tasks[task_id]["execution_func"] = func
+            self.tasks[task_id]["execution_args"] = args
+
+
     # Get a particular task
     def get_task(self, task_id):
 
         return self.tasks.get(task_id)
+
+
+    # Get incomplete tasks assigned to a particular node
+    def get_incomplete_tasks_for_node(self, node_id):
+
+        incomplete_tasks = []
+
+        for task in self.tasks.values():
+
+            if (
+                task["assigned_node"] == node_id
+                and task["status"] in ["ASSIGNED", "RUNNING", "FAILED"]
+            ):
+                incomplete_tasks.append(task)
+
+        return incomplete_tasks
+
 
     # Get all tasks
     def get_all_tasks(self):
