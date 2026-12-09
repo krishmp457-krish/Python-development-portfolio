@@ -520,3 +520,22 @@ Implement the Rich CLI dashboard and perform final project integration testing.
 Successfully implemented and tested a CLI dashboard to monitor MeshWeaver node information, system resources, peer status, and task execution details.
 
 Completed the final integration and testing of the MeshWeaver distributed task execution system.
+
+### Day 22 – Automatic Task Recovery Integration
+
+**Work Completed**
+- Integrated heartbeat-based node failure detection with task recovery.
+- Implemented automatic recovery triggering when a peer goes offline.
+- Identified incomplete tasks assigned to failed nodes.
+- Automatically selected an available replacement node.
+- Reassigned and securely re-executed failed-node tasks.
+- Preserved the original task ID during recovery.
+
+**Testing**
+- Simulated NODE_B failure.
+- Verified automatic failure detection.
+- Verified task rerouting to NODE_A.
+- Confirmed successful remote execution.
+- Verified final task status as COMPLETED with result 200.
+
+**Result:** Automatic heartbeat-triggered task recovery tested successfully.
