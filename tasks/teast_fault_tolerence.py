@@ -30,6 +30,29 @@ node_resources = {
 print("Initially, NODE_B has lower CPU usage.")
 
 # Simulate NODE_B going offline
+# Create a task that was running on NODE_B
+task_id = dispatcher.manager.create_task(
+    "multiply",
+    str((10, 20))
+)
+
+# Save original execution details
+dispatcher.manager.set_execution_details(
+    task_id,
+    multiply,
+    (10, 20)
+)
+
+# Assign task to NODE_B
+dispatcher.manager.assign_task(
+    task_id,
+    "NODE_B"
+)
+
+dispatcher.manager.update_status(
+    task_id,
+    "RUNNING"
+)
 node_resources["NODE_B"]["status"] = "OFFLINE"
 
 print("\nNODE_B is now OFFLINE.")
